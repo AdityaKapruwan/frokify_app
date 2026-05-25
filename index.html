@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recipe Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <aside class="sidebar" aria-label="Recipe search">
+          <div class="brand">
+            <span class="brand-mark">RF</span>
+            <div>
+              <h1>Recipe Finder</h1>
+              <p>Search, save, and scale meals.</p>
+            </div>
+          </div>
+
+          <form class="search-form" id="searchForm">
+            <label for="searchInput">Find recipes</label>
+            <div class="search-row">
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="pizza, pasta, avocado..."
+                autocomplete="off"
+              />
+              <button type="submit" title="Search recipes" aria-label="Search recipes">
+                <span>Search</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="quick-searches" aria-label="Quick searches">
+            <button type="button" data-query="pizza">Pizza</button>
+            <button type="button" data-query="pasta">Pasta</button>
+            <button type="button" data-query="chicken">Chicken</button>
+            <button type="button" data-query="salad">Salad</button>
+          </div>
+
+          <div class="section-title">
+            <h2>Results</h2>
+            <span id="resultCount">Featured</span>
+          </div>
+
+          <div class="results" id="results" aria-live="polite"></div>
+        </aside>
+
+        <section class="recipe-panel" aria-live="polite">
+          <div class="recipe-card" id="recipeCard">
+            <div class="empty-state">
+              <p class="eyebrow">Featured recipe</p>
+              <h2>Loading a starter recipe...</h2>
+              <p>Use search to explore meals from the Forkify recipe API.</p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="bookmarks-panel" aria-label="Bookmarked recipes">
+          <div class="section-title">
+            <h2>Bookmarks</h2>
+            <button type="button" class="ghost-button" id="clearBookmarks">Clear</button>
+          </div>
+          <div class="bookmarks" id="bookmarks"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
